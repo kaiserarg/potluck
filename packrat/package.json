@@ -1,0 +1,37 @@
+{
+	"name": "packrat",
+	"private": true,
+	"version": "0.2.0",
+	"description": "One place that says what is true for a project",
+	"license": "MIT",
+	"type": "module",
+	"packageManager": "pnpm@10.28.0",
+	"engines": {
+		"node": ">=22.18"
+	},
+	"exports": {
+		".": "./src/index.ts",
+		"./*": "./src/*.ts"
+	},
+	"bin": {
+		"packrat": "./src/cli.ts"
+	},
+	"scripts": {
+		"check": "biome check . && pnpm typecheck && pnpm test && pnpm -r typecheck && pnpm -r test",
+		"fix": "biome check --write .",
+		"typecheck": "tsc",
+		"test": "vitest run",
+		"bench": "node bench/run.ts"
+	},
+	"dependencies": {
+		"@modelcontextprotocol/server": "^2.6.0",
+		"zod": "^4.6.7"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.6.12",
+		"@modelcontextprotocol/client": "^2.6.0",
+		"@types/node": "^22.20.0",
+		"typescript": "^7.1.2",
+		"vitest": "^5.1.2"
+	}
+}
